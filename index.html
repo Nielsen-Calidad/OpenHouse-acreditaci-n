@@ -37,7 +37,7 @@ header{background:var(--or);color:#fff;height:54px;padding:0 20px;display:flex;a
 .hp.green{background:rgba(30,122,52,.35)}
 
 /* TOOLBAR */
-.tb{background:var(--sf);border-bottom:1px solid var(--bd);padding:10px 20px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;position:sticky;top:54px;z-index:99}
+.tb{background:var(--sf);border-bottom:1px solid var(--bd);padding:10px 20px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;position:sticky;top:90px;z-index:99}
 .sw{position:relative;flex:1;min-width:240px}
 .sw svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--mt);pointer-events:none;width:16px;height:16px}
 .sw input{width:100%;padding:8px 10px 8px 34px;border:1.5px solid var(--bd);border-radius:var(--r);font-size:14px;background:var(--bg);color:var(--tx);outline:none;transition:border-color .15s}
@@ -153,13 +153,72 @@ hr.dv{border:none;border-top:1px solid var(--bd);margin:14px 0}
 .toast.err{background:var(--err)}
 @keyframes ti{from{transform:translateX(16px);opacity:0}to{transform:translateX(0);opacity:1}}
 
+/* ── TABLET (≤900px) ───────────────────────────────────────── */
+@media(max-width:900px){
+  .hp{font-size:10px;padding:2px 7px}
+  td:nth-child(4),th:nth-child(4){display:none}
+  .mo{max-width:480px}
+}
+
+/* ── MOBILE (≤680px) ───────────────────────────────────────── */
 @media(max-width:680px){
-  .hstats,.op-bar label{display:none}
-  td:nth-child(3),td:nth-child(4),th:nth-child(3),th:nth-child(4){display:none}
+  /* Header */
+  .hstats{display:none}
+  .logo{font-size:13px}
+
+  /* Op-bar compacta */
+  .op-bar{padding:5px 12px;gap:8px;top:54px}
+  .op-bar label{display:none}
+  .op-bar span{display:none}
+  .op-bar input{flex:1;width:auto;min-width:0}
+
+  /* Toolbar debajo del op-bar (~36px) */
+  .tb{top:88px;padding:8px 12px;gap:6px}
+  .sw{min-width:0;flex:1 1 100%}
+  .fbts{flex:1;overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+  .fbts::-webkit-scrollbar{display:none}
+  .fb{font-size:11px;padding:6px 10px;flex-shrink:0}
+  .btn-add{font-size:12px;padding:7px 11px}
+
+  /* Tabla: ocultar Empresa, Invitación, DNI */
+  td:nth-child(2),th:nth-child(2),
+  td:nth-child(3),th:nth-child(3),
+  td:nth-child(4),th:nth-child(4){display:none}
+  td,thead th{padding:8px 10px}
+  .nb{font-size:12px}
+  .eb{font-size:11px}
+  .cbtn{padding:5px 8px;font-size:10px}
+
+  /* Modales: bottom sheet */
+  .ov{align-items:flex-end;padding:0}
+  .mo{max-width:100%;max-height:90vh;border-radius:16px 16px 0 0}
+  .mh{padding:14px 16px 12px}
+  .mb{padding:14px 16px}
+  .ma{padding:12px 16px;gap:6px}
+  .btn{padding:11px 14px;font-size:13px}
+
+  /* Grillas de campos */
   .fg,.fg2{grid-template-columns:1fr}
   .fg2 .full{grid-column:1}
-  main{padding:10px 12px 40px}
-  .tb{padding:8px 12px}
+
+  /* Main */
+  main{padding:10px 12px 60px}
+
+  /* Toasts abajo a la izquierda para no tapar botones */
+  .tc{right:12px;left:12px;bottom:16px}
+  .toast{max-width:100%}
+}
+
+/* ── TELÉFONO PEQUEÑO (≤400px) ─────────────────────────────── */
+@media(max-width:400px){
+  header{height:48px;padding:0 12px}
+  .logo{font-size:12px}
+  .op-bar{top:48px}
+  .tb{top:84px;padding:6px 10px}
+  td,thead th{padding:7px 8px}
+  .nb{font-size:11px}
+  .btn{padding:10px 12px;font-size:12px}
+  .mo{max-height:94vh}
 }
 </style>
 </head>
