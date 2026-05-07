@@ -49,6 +49,7 @@ header{background:var(--or);color:#fff;height:54px;padding:0 20px;display:flex;a
 .fb.a{background:var(--or);color:#fff;border-color:var(--or)}
 .fb.av{background:var(--gold);color:#fff;border-color:var(--gold)}
 .fb.ae{background:var(--ok);color:#fff;border-color:var(--ok)}
+.fb.as{background:#1565C0;color:#fff;border-color:#1565C0}
 .btn-add{padding:7px 14px;background:var(--or);color:#fff;border:none;border-radius:var(--r);font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:5px;white-space:nowrap;transition:background .15s}
 .btn-add:hover{background:var(--or-d)}
 .btn-op{padding:6px 10px;background:var(--or);color:#fff;border:none;border-radius:var(--r);font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .15s}
@@ -68,6 +69,9 @@ tbody tr:last-child{border-bottom:none}
 tbody tr.vip{background:#FFFDF4}
 tbody tr.vip:hover{background:#FFF8E0}
 tbody tr.vip td:first-child{border-left:3px solid var(--gold)}
+tbody tr.staff{background:#F3F8FE}
+tbody tr.staff:hover{background:#E8F2FC}
+tbody tr.staff td:first-child{border-left:3px solid #1565C0}
 tbody tr.done{opacity:.55}
 tbody tr.done .nb{text-decoration:line-through;color:var(--mt)}
 td{padding:9px 14px;vertical-align:middle}
@@ -78,6 +82,7 @@ td{padding:9px 14px;vertical-align:middle}
 .bdg{display:inline-flex;align-items:center;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
 .bdg-g{background:#EEEEFF;color:#4A50C8}
 .bdg-v{background:var(--gold-l);color:var(--gold);border:1px solid var(--gold-b)}
+.bdg-s{background:#E3F2FD;color:#1565C0;border:1px solid #90CAF9}
 .bdg-ok{background:var(--ok-l);color:var(--ok)}
 .bdg-pend{background:#F0F0EC;color:var(--mt)}
 
@@ -124,6 +129,8 @@ hr.dv{border:none;border-top:1px solid var(--bd);margin:14px 0}
 .btn-undo:hover{background:var(--err);color:#fff}
 .btn-vip{background:var(--gold-l);color:var(--gold);border:1.5px solid var(--gold-b)}
 .btn-vip:hover{background:var(--gold);color:#fff}
+.btn-staff{background:#E3F2FD;color:#1565C0;border:1.5px solid #90CAF9}
+.btn-staff:hover{background:#1565C0;color:#fff}
 .btn-ol{background:transparent;color:var(--mt);border:1.5px solid var(--bd)}
 .btn-ol:hover{border-color:var(--mt);color:var(--tx)}
 .btn-del{background:transparent;color:var(--err);border:1.5px solid var(--err-l)}
@@ -254,6 +261,7 @@ hr.dv{border:none;border-top:1px solid var(--bd);margin:14px 0}
     <button class="fb" onclick="setFilter('pendientes',this)">Pendientes</button>
     <button class="fb" onclick="setFilter('entregados',this)">Entregados</button>
     <button class="fb" onclick="setFilter('vip',this)">⭐ VIP</button>
+    <button class="fb" onclick="setFilter('staff',this)">🎪 Staff</button>
   </div>
   <button class="btn-add" onclick="openAdd()">＋ Agregar</button>
   <button class="btn-op" onclick="recargar()">↺</button>
@@ -329,7 +337,7 @@ hr.dv{border:none;border-top:1px solid var(--bd);margin:14px 0}
         <div><label>DNI</label><input type="text" id="f-dni" placeholder="00.000.000"></div>
         <div><label>Nro. Invitación</label><input type="text" id="f-nro" placeholder="###"></div>
         <div class="full"><label>Tipo</label>
-          <select id="f-tipo"><option value="General">General</option><option value="VIP">⭐ VIP</option></select>
+          <select id="f-tipo"><option value="General">General</option><option value="VIP">⭐ VIP</option><option value="Staff">🎪 Staff</option></select>
         </div>
       </div>
     </div>
@@ -346,7 +354,7 @@ hr.dv{border:none;border-top:1px solid var(--bd);margin:14px 0}
 <script>
 // ── Configuración ─────────────────────────────────────────────
 // Pegá aquí la URL de tu Apps Script Web App desplegado:
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwD_ykYWKvaFmuTQSJcs_wg3sGyESV4qObsYs2z1PS-yBEvfrQy7AY4OYFR5e8Bdyw4/exec';
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwlOgIhCr8Pd0NtP-5KP7Yq5ELI1c89SOsOGVxrr1nZNMUIqhWtOHaEkcO0K-maOyJV/exec';
 
 // ── Estado ────────────────────────────────────────────────────
 let DATA = [];
@@ -411,6 +419,7 @@ function render() {
   if (filterMode === 'pendientes') rows = rows.filter(r => !r.entregado);
   else if (filterMode === 'entregados') rows = rows.filter(r => r.entregado);
   else if (filterMode === 'vip') rows = rows.filter(r => r.tipo === 'VIP');
+  else if (filterMode === 'staff') rows = rows.filter(r => r.tipo === 'Staff');
 
   if (q) {
     rows = rows.filter(r =>
@@ -442,6 +451,7 @@ function render() {
     const tr = document.createElement('tr');
     if (r.entregado) tr.classList.add('done');
     if (r.tipo === 'VIP') tr.classList.add('vip');
+    else if (r.tipo === 'Staff') tr.classList.add('staff');
     tr.onclick = () => openDetail(r.id);
 
     tr.innerHTML = `
@@ -449,7 +459,7 @@ function render() {
         <div class="nb">${esc(r.nombre)}</div>
         <div class="eb">${esc(r.mail) || '<span style="color:var(--mt);font-style:italic">sin mail</span>'}</div>
         <div class="mob-status">
-          ${r.tipo === 'VIP' ? '<span class="bdg bdg-v">⭐ VIP</span>' : ''}
+          ${r.tipo === 'VIP' ? '<span class="bdg bdg-v">⭐ VIP</span>' : r.tipo === 'Staff' ? '<span class="bdg bdg-s">🎪 Staff</span>' : ''}
           ${r.entregado ? '<span class="bdg bdg-ok">✅ Entregado</span>' : '<span class="bdg bdg-pend">⏳ Pendiente</span>'}
         </div>
       </td>
@@ -462,6 +472,8 @@ function render() {
       <td>
         ${r.tipo === 'VIP'
           ? '<span class="bdg bdg-v">⭐ VIP</span>'
+          : r.tipo === 'Staff'
+          ? '<span class="bdg bdg-s">🎪 Staff</span>'
           : '<span class="bdg bdg-g">General</span>'}
       </td>
       <td>
@@ -494,8 +506,10 @@ function openDetail(id) {
   document.getElementById('md-dni').value = r.dni || '';
 
   const bdg = document.getElementById('md-bdg');
-  bdg.innerHTML = (r.tipo==='VIP' ? '<span class="bdg bdg-v">⭐ VIP</span>' : '<span class="bdg bdg-g">General</span>')
-    + (r.entregado ? '<span class="bdg bdg-ok" style="margin-left:4px">✅ Entregado</span>' : '');
+  const tipoBadge = r.tipo==='VIP' ? '<span class="bdg bdg-v">⭐ VIP</span>'
+    : r.tipo==='Staff' ? '<span class="bdg bdg-s">🎪 Staff</span>'
+    : '<span class="bdg bdg-g">General</span>';
+  bdg.innerHTML = tipoBadge + (r.entregado ? '<span class="bdg bdg-ok" style="margin-left:4px">✅ Entregado</span>' : '');
 
   const est = document.getElementById('md-est');
   if (r.entregado) {
@@ -513,12 +527,15 @@ function openDetail(id) {
   }
 
   const btnVip = document.getElementById('btn-vip');
-  if (r.tipo === 'VIP') {
-    btnVip.textContent = '↩ Quitar VIP';
-    btnVip.className = 'btn btn-ol';
-  } else {
+  if (r.tipo === 'General') {
     btnVip.textContent = '⭐ Marcar VIP';
     btnVip.className = 'btn btn-vip';
+  } else if (r.tipo === 'VIP') {
+    btnVip.textContent = '🎪 Marcar Staff';
+    btnVip.className = 'btn btn-staff';
+  } else {
+    btnVip.textContent = '↩ General';
+    btnVip.className = 'btn btn-ol';
   }
 
   openModal('m-det');
@@ -579,14 +596,15 @@ async function quickCheck(e, id, yaEntregado) {
   } catch(er){ toast('Error: '+er,'err'); }
 }
 
-// ── Toggle VIP ────────────────────────────────────────────────
+// ── Cambiar tipo (cicla General → VIP → Staff → General) ──────
 async function toggleVip() {
   const r = DATA.find(x => x.id === currentId);
   if (!r) return;
-  const nuevoTipo = r.tipo === 'VIP' ? 'General' : 'VIP';
+  const ciclo = ['General', 'VIP', 'Staff'];
+  const nuevoTipo = ciclo[(ciclo.indexOf(r.tipo) + 1) % ciclo.length];
   try {
     const res = await apiCall('setTipoJS', { id: currentId, tipo: nuevoTipo });
-    if (res.ok) { r.tipo = nuevoTipo; render(); openDetail(currentId); toast('Tipo actualizado a ' + nuevoTipo, 'ok'); }
+    if (res.ok) { r.tipo = nuevoTipo; render(); openDetail(currentId); toast('Tipo: ' + nuevoTipo, 'ok'); }
     else toast(res.msg, 'err');
   } catch(e) { toast('Error: ' + e, 'err'); }
 }
@@ -671,6 +689,7 @@ function setFilter(mode, btn) {
   document.querySelectorAll('.fb').forEach(b => { b.className = 'fb'; });
   if (mode==='vip') btn.className='fb av';
   else if (mode==='entregados') btn.className='fb ae';
+  else if (mode==='staff') btn.className='fb as';
   else btn.className='fb a';
   render();
 }
