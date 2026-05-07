@@ -74,6 +74,7 @@ td{padding:9px 14px;vertical-align:middle}
 .nb{font-weight:600;font-size:13px}
 .eb{font-size:12px;color:var(--mt);margin-top:1px}
 
+.mob-status{display:none;margin-top:5px;gap:4px;flex-wrap:wrap}
 .bdg{display:inline-flex;align-items:center;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
 .bdg-g{background:#EEEEFF;color:#4A50C8}
 .bdg-v{background:var(--gold-l);color:var(--gold);border:1px solid var(--gold-b)}
@@ -180,10 +181,13 @@ hr.dv{border:none;border-top:1px solid var(--bd);margin:14px 0}
   .fb{font-size:11px;padding:6px 10px;flex-shrink:0}
   .btn-add{font-size:12px;padding:7px 11px}
 
-  /* Tabla: ocultar Empresa, Invitación, DNI */
+  /* Tabla: solo Persona + Acción. Estado/Tipo van dentro de la celda Persona */
   td:nth-child(2),th:nth-child(2),
   td:nth-child(3),th:nth-child(3),
-  td:nth-child(4),th:nth-child(4){display:none}
+  td:nth-child(4),th:nth-child(4),
+  td:nth-child(5),th:nth-child(5),
+  td:nth-child(6),th:nth-child(6){display:none}
+  .mob-status{display:flex}
   td,thead th{padding:8px 10px}
   .nb{font-size:12px}
   .eb{font-size:11px}
@@ -444,6 +448,10 @@ function render() {
       <td>
         <div class="nb">${esc(r.nombre)}</div>
         <div class="eb">${esc(r.mail) || '<span style="color:var(--mt);font-style:italic">sin mail</span>'}</div>
+        <div class="mob-status">
+          ${r.tipo === 'VIP' ? '<span class="bdg bdg-v">⭐ VIP</span>' : ''}
+          ${r.entregado ? '<span class="bdg bdg-ok">✅ Entregado</span>' : '<span class="bdg bdg-pend">⏳ Pendiente</span>'}
+        </div>
       </td>
       <td>
         <div style="font-size:13px">${esc(r.empresa) || '—'}</div>
